@@ -33,18 +33,36 @@ export interface ExtractedContext extends PromptContext {
 // ─── Code-kind detection ────────────────────────────────────────────────────
 
 const KIND_PATTERNS: Array<{ kind: CodeKind; pattern: RegExp }> = [
-  // Flutter widgets (must come before generic class rule)
-  { kind: "widget",    pattern: /class\s+\w+\s+extends\s+(Stateless|Stateful|State<|Hook|Consumer|Inherited)Widget/ },
-  // Interfaces / protocols / traits
-  { kind: "interface", pattern: /^\s*(interface|protocol|trait)\s+\w/m },
-  // Enums
-  { kind: "enum",      pattern: /^\s*enum\s+\w/m },
-  // Classes and struct/impl blocks
-  { kind: "class",     pattern: /^\s*(abstract\s+|final\s+|sealed\s+|data\s+|open\s+|pub\s+)?(class|struct|impl)\s+\w/m },
-  // Methods: function-like pattern that is indented (inside a class body)
-  { kind: "method",    pattern: /^[ \t]+(async\s+)?(def |func |fun |fn |function |public |private |protected |override |static |\w+\s+\w+\s*\()/ },
-  // Top-level functions
-  { kind: "function",  pattern: /^(async\s+)?(def |func |fun |fn |function |\w+\s+\w+\s*\()/m },
+  // Flutter widgets — must run before the generic class rule
+  {
+    kind: "widget",
+    pattern: /class\s+\w+\s+extends\s+(Stateless|Stateful|State<|Hook|Consumer|Inherited)Widget/m,
+  },
+  // Interface / protocol / trait
+  {
+    kind: "interface",
+    pattern: /^\s*(?:export\s+|public\s+)?(?:interface|protocol|trait)\s+\w/m,
+  },
+  // Enum
+  {
+    kind: "enum",
+    pattern: /^\s*(?:export\s+|public\s+)?enum\s+\w/m,
+  },
+  // Class / struct / impl — export, access modifiers, language-specific keywords
+  {
+    kind: "class",
+    pattern: /^\s*(?:(?:export|public|private|protected|internal|abstract|final|sealed|data|open|pub)\s+)*(?:class|struct|impl)\s+\w/m,
+  },
+  // Method: function-like code with leading indentation (inside a class body)
+  {
+    kind: "method",
+    pattern: /^[ \t]+(?:(?:public|private|protected|internal|static|final|override|async|abstract)\s+)*(?:(?:def|func|fun|fn|function)\s+\w|\w[\w<>\[\]]+\s+\w+\s*\()/m,
+  },
+  // Top-level function: keyword-based (all langs) or arrow/lambda expression
+  {
+    kind: "function",
+    pattern: /^\s*(?:(?:export|pub)\s+(?:default\s+)?)?(?:async\s+)?(?:def|func|fun|fn|function)\s+\w|^\s*(?:export\s+)?(?:const|let|var)\s+\w+\s*=\s*(?:async\s+)?(?:\(|[\w]+\s*=>)/m,
+  },
 ];
 
 function detectCodeKind(code: string, hasSelection: boolean): CodeKind {

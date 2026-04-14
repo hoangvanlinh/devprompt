@@ -1,54 +1,73 @@
 # AI Prompt Assistant
 
-> Generate high-quality AI prompts from your code context — right inside VS Code.
+> Generate precise, context-aware AI prompts from your code — right inside VS Code.
+
+[![PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070ba?style=flat&logo=paypal)](https://www.paypal.me/linhhvtt/5)
 
 ---
 
-## Features
+## Commands
 
 | Command | Shortcut | Description |
 |---|---|---|
-| **Generate Prompt** | `Cmd+Shift+/` | Pick an intent and copy a context-aware prompt |
-| **Repeat Last Prompt** | `Cmd+Shift+.` | Re-run the last used template instantly |
-| **Copy Problems** _(devprompt)_ | Command Palette | Copy diagnostics (active file or workspace) as text or JSON |
-| **Copy Problems** _(extension)_ | Command Palette | Copy active-file diagnostics as human-readable text |
+| **Generate Prompt** | `Cmd+Shift+/` | Pick an intent → pick a style → prompt copied to clipboard |
+| **Repeat Last Prompt** | `Cmd+Shift+.` | Re-run the last used intent instantly (no UI) |
 
-### Generate Prompt
+---
 
-Open any source file, press `Cmd+Shift+/` (macOS) or `Ctrl+Shift+/` (Windows/Linux), pick an intent and the prompt is copied to your clipboard — ready to paste into ChatGPT, Copilot Chat, or any AI tool.
+## How It Works
 
-Supported intents:
+1. Select a block of code (or leave nothing selected to use the whole file)
+2. Press `Cmd+Shift+/`
+3. Pick an **intent** from the list
+4. Pick a **prompt style** (variant) from the sub-menu
+5. The prompt is copied to your clipboard — paste into ChatGPT, Claude, Copilot Chat, etc.
 
-- **Fix Bug** — diagnose and fix the selected code
-- **Refactor** — restructure for clarity and maintainability
-- **Explain** — produce a plain-English explanation
-- **Write Tests** — generate unit tests
-- **Optimize** — improve performance
+### Intents
 
-### Language Support
+| Intent | What it does |
+|---|---|
+| **Fix Bug** | Root cause analysis + corrected code with inline comments |
+| **Refactor** | Idiomatic rewrite, preserving public API |
+| **Explain** | Concise explanation of purpose, concepts, and gotchas |
+| **Write Tests** | Complete test file (AAA structure, edge cases, mocks) |
+| **Optimize** | Performance improvements with Big-O before/after |
 
-Full context-aware templates for:
+Each intent has **5 prompt styles** (e.g. Fix Bug → Default / Step-by-step / Fix + test / Root cause only / As diff).
+
+### Fix Problems
+
+The **Fix Problems** option (inside the Generate Prompt menu) reads all IDE diagnostics from the Problems panel and generates an AI prompt that combines your code with the error list — asking the AI to fix all issues at once.
+
+### Smart Context Detection
+
+The extension automatically detects:
+
+- **Language** — Dart, JavaScript, TypeScript, Python, Go, Rust, Java, C#, Swift, Kotlin, C, C++
+- **Framework** — Flutter, React, Vue, Angular, Express, NestJS, Django, FastAPI
+- **Code kind** — widget, class, method, function, interface, enum, snippet, or whole file
+
+Prompts use this context: _"Find and fix the bug in this Flutter **widget**…"_
+
+---
+
+## Language Support
+
+Full language-specific templates for all 12 languages:
 
 - Dart / Flutter
-- JavaScript / TypeScript
+- JavaScript
+- TypeScript
 - Python
+- Go
+- Rust
+- Java
+- C#
+- Swift
+- Kotlin
+- C / C++
 
 All other languages fall back to a generic template automatically.
-
-### Copy Problems
-
-Copy diagnostics from the VS Code Problems panel to the clipboard.
-
-- **`devprompt.copyProblems`** — choose scope (active file / workspace) and format (readable text / JSON)
-- **`extension.copyProblems`** — one-click copy for the active file in human-readable format:
-
-```
-Line 4: Unused import 'fs'
-Severity: Warning
-
-Line 12: Type 'string' is not assignable to type 'number'
-Severity: Error
-```
 
 ---
 
@@ -71,24 +90,16 @@ Search for **AI Prompt Assistant** in the Extensions panel (`Cmd+Shift+X`).
 ## Requirements
 
 - VS Code `^1.85.0`
-- Node.js `>=18` (for development)
+- Node.js `>=18` (for development only)
 
 ---
 
 ## Development
 
 ```bash
-# Install dependencies
-npm install
-
-# Compile
-npm run compile
-
-# Watch mode
-npm run watch
-
-# Lint
-npm run lint
+npm install       # Install dependencies
+npm run compile   # One-time build
+npm run watch     # Watch mode
 ```
 
 Press `F5` in VS Code to open an Extension Development Host.
@@ -99,16 +110,25 @@ Press `F5` in VS Code to open an Extension Development Host.
 
 ```
 src/
-├── extension.ts          # Entry point, command registration
-├── promptEngine.ts       # Intent → prompt resolution
-├── contextExtractor.ts   # Reads language, selection, file name from editor
-├── diagnosticsCollector.ts  # Reads Problems panel, formatters
-├── templates.ts          # Template registry facade
+├── extension.ts              # Entry point, command registration
+├── promptEngine.ts           # Intent → prompt resolution
+├── contextExtractor.ts       # Language, framework, codeKind detection
+├── diagnosticsCollector.ts   # VS Code Problems panel reader
+├── templates.ts              # Template registry façade
 └── templates/
-    ├── common.ts         # Types, intent metadata, fallback builders
-    ├── dart.ts           # Dart/Flutter builders
-    ├── javascript.ts     # JavaScript/TypeScript builders
-    └── python.ts         # Python builders
+    ├── common.ts             # Types, intent metadata, fallback builders, variants
+    ├── index.ts              # Assembles all languages into registry
+    ├── dart.ts               # Dart / Flutter
+    ├── javascript.ts         # JavaScript
+    ├── typescript.ts         # TypeScript
+    ├── python.ts             # Python
+    ├── go.ts                 # Go
+    ├── rust.ts               # Rust
+    ├── java.ts               # Java
+    ├── csharp.ts             # C#
+    ├── swift.ts              # Swift
+    ├── kotlin.ts             # Kotlin
+    └── cpp.ts                # C / C++
 ```
 
 ---

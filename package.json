@@ -1,10 +1,18 @@
 {
   "name": "ai-prompt-assistant",
   "displayName": "AI Prompt Assistant",
-  "description": "Generate high-quality AI prompts from your code context directly in VS Code.",
+  "description": "Generate precise AI prompts from your code — Fix Bug, Refactor, Explain, Test, Optimize. Supports 12 languages with language-specific templates and smart context detection.",
   "version": "0.1.0",
-  "publisher": "devprompt",
+  "publisher": "LinhHoang",
+  "icon": "images/icon.png",
   "license": "MIT",
+  "sponsor": {
+    "url": "https://www.paypal.me/linhhvtt/5"
+  },
+  "galleryBanner": {
+    "color": "#0d1117",
+    "theme": "dark"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/MyPub/devprompt"
@@ -13,6 +21,8 @@
     "vscode": "^1.85.0"
   },
   "categories": [
+    "AI",
+    "Programming Languages",
     "Other"
   ],
   "keywords": [
@@ -74,11 +84,12 @@
     "lint": "eslint src"
   },
   "devDependencies": {
-    "@types/vscode": "^1.85.0",
     "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "eslint": "^8.0.0",
+    "sharp": "^0.34.5",
     "typescript": "^5.3.0"
   }
 }
