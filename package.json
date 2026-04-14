@@ -1,0 +1,84 @@
+{
+  "name": "ai-prompt-assistant",
+  "displayName": "AI Prompt Assistant",
+  "description": "Generate high-quality AI prompts from your code context directly in VS Code.",
+  "version": "0.1.0",
+  "publisher": "devprompt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MyPub/devprompt"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "prompt",
+    "copilot",
+    "productivity",
+    "code generation"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devprompt.generatePrompt",
+        "title": "Generate Prompt",
+        "category": "AI Prompt Assistant"
+      },
+      {
+        "command": "devprompt.repeatLastPrompt",
+        "title": "Repeat Last Prompt",
+        "category": "AI Prompt Assistant"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "devprompt.generatePrompt",
+        "key": "ctrl+shift+/",
+        "mac": "cmd+shift+/",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "devprompt.repeatLastPrompt",
+        "key": "ctrl+shift+.",
+        "mac": "cmd+shift+.",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "devprompt.generatePrompt",
+          "when": "editorFocus",
+          "group": "9_cutcopypaste@1"
+        },
+        {
+          "command": "devprompt.repeatLastPrompt",
+          "when": "editorFocus",
+          "group": "9_cutcopypaste@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  }
+}
