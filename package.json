@@ -1,8 +1,8 @@
 {
-  "name": "ai-prompt-assistant",
-  "displayName": "AI Prompt Assistant",
+  "name": "ai-prompt-assistant-vscode",
+  "displayName": "DevPrompt",
   "description": "Generate precise AI prompts from your code — Fix Bug, Refactor, Explain, Test, Optimize. Supports 12 languages with language-specific templates and smart context detection.",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "publisher": "LinhHoang",
   "icon": "images/icon.png",
   "license": "MIT",
@@ -15,7 +15,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/MyPub/devprompt"
+    "url": "https://github.com/hoangvanlinh/devprompt"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -39,12 +39,12 @@
       {
         "command": "devprompt.generatePrompt",
         "title": "Generate Prompt",
-        "category": "AI Prompt Assistant"
+        "category": "DevPrompt"
       },
       {
         "command": "devprompt.repeatLastPrompt",
         "title": "Repeat Last Prompt",
-        "category": "AI Prompt Assistant"
+        "category": "DevPrompt"
       }
     ],
     "keybindings": [

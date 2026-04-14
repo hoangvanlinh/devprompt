@@ -1,4 +1,4 @@
-# AI Prompt Assistant
+# DevPrompt
 
 > Generate precise, context-aware AI prompts from your code — right inside VS Code.
 
@@ -78,12 +78,12 @@ All other languages fall back to a generic template automatically.
 ```bash
 npm run compile && \
 vsce package --no-dependencies --skip-license && \
-code --install-extension ai-prompt-assistant-0.1.0.vsix
+code --install-extension ai-prompt-assistant-vscode-0.0.1.vsix
 ```
 
 ### From VS Code Marketplace
 
-Search for **AI Prompt Assistant** in the Extensions panel (`Cmd+Shift+X`).
+Search for **DevPrompt** in the Extensions panel (`Cmd+Shift+X`).
 
 ---
 
@@ -135,4 +135,4 @@ src/
 
 ## License
 
-MIT © 2026 devprompt
+MIT © 2026 devprompt# devprompt

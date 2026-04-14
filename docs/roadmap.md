@@ -1,4 +1,4 @@
-# 🚀 AI Prompt Assistant Roadmap
+# 🚀 DevPrompt Roadmap
 
 ## 🧠 Overview
 VS Code extension giúp developer viết prompt tốt hơn khi làm việc với AI.

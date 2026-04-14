@@ -105,7 +105,7 @@ export function activate(context: vscode.ExtensionContext): void {
     async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
-        vscode.window.showWarningMessage("AI Prompt Assistant: Open a file first.");
+        vscode.window.showWarningMessage("DevPrompt: Open a file first.");
         return;
       }
 
@@ -136,7 +136,7 @@ export function activate(context: vscode.ExtensionContext): void {
           },
         ],
         {
-          title: `AI Prompt Assistant — ${ctx.language}${frameworkLabel}`,
+          title: `DevPrompt — ${ctx.language}${frameworkLabel}`,
           placeHolder: "What do you need help with?",
           matchOnDescription: true,
         }
@@ -182,7 +182,7 @@ export function activate(context: vscode.ExtensionContext): void {
     async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
-        vscode.window.showWarningMessage("AI Prompt Assistant: Open a file first.");
+        vscode.window.showWarningMessage("DevPrompt: Open a file first.");
         return;
       }
 
